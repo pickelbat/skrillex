@@ -147,7 +147,7 @@
     /* ── LOGO WATERMARK (after transition) ── */
     #watermark {
       position: fixed;
-      bottom: 20px;
+      bottom: 100px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 11px;
@@ -159,6 +159,28 @@
       transition: opacity 1s ease 0.5s;
     }
     #watermark.show { opacity: 1; }
+
+    /* ── SPOTIFY PLAYER ── */
+    #spotify-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 90px;
+      z-index: 30;
+      opacity: 0;
+      transform: translateY(100%);
+      transition: opacity 1s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #spotify-bar.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #spotify-bar iframe {
+      width: 100%;
+      height: 90px;
+      border: none;
+    }
   </style>
 </head>
 <body>
@@ -177,6 +199,14 @@
   </div>
 
   <div id="watermark">Skrillex</div>
+
+  <div id="spotify-bar">
+    <iframe
+      src="https://open.spotify.com/embed/artist/5he5w2lnU9x7JFhnwcekXX?utm_source=generator&theme=0"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy"
+    ></iframe>
+  </div>
 
   <script>
     // Skrillex concert / live performance YouTube videos
@@ -213,6 +243,7 @@
       document.getElementById('logo-screen').style.display = 'none';
       document.getElementById('stone-overlay').style.display = 'none';
       document.getElementById('watermark').classList.add('show');
+      document.getElementById('spotify-bar').classList.add('show');
     }, 4800);
   </script>
 </body>
